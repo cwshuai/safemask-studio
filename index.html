@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeMask Studio — Offline ID Watermark, Redactor &amp; EXIF Scrubber</title>
+  <meta name="description" content="100% offline browser privacy tool. Permanently pixelate or blackout sensitive info, add anti-misuse ID watermarks, and inspect/strip hidden EXIF &amp; GPS metadata with zero uploads." />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">M</div>
+      <div>
+        <span class="brand-name">SafeMask Studio</span>
+        <span class="badge-offline" id="offlineBadge">0 KB Uploaded · Works Offline</span>
+        <span class="badge-free" id="planBadge">FREE</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="es">ES</option>
+      </select>
+      <button class="btn-ghost" id="openLicenseBtn">Have a Pro Key?</button>
+      <a class="btn-pro" id="buyProLink" href="https://wshuai4.gumroad.com/l/safemask-pro" target="_blank" rel="noopener">Unlock Pro — $9 Lifetime</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Controls -->
+    <aside class="panel controls">
+      <div class="control-group">
+        <label id="lblInput">1. Load Image (Local Only)</label>
+        <div class="drop-zone" id="dropZone">
+          <p id="dropHint">Drop image, paste (Ctrl+V), or click to pick</p>
+          <span class="drop-sub" id="dropSub">Supports JPG / PNG / WebP · Multiple files for Batch (Pro)</span>
+          <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
+        </div>
+        <div class="demo-row">
+          <button type="button" class="btn-chip" id="demoIdBtn">Demo ID Card</button>
+          <button type="button" class="btn-chip" id="demoCodeBtn">Demo API Screenshot</button>
+        </div>
+      </div>
+
+      <!-- Privacy Audit Box -->
+      <div class="audit-box" id="auditBox">
+        <div class="audit-head">
+          <span class="audit-title" id="lblAudit">Privacy &amp; EXIF Audit</span>
+          <span class="audit-pill clean" id="auditStatus">READY</span>
+        </div>
+        <div class="audit-body" id="auditDetails">Load any photo to inspect hidden camera, timestamp &amp; GPS metadata. Export always strips 100% of EXIF/XMP.</div>
+      </div>
+
+      <div class="control-group">
+        <div class="label-row">
+          <label id="lblTool">2. Pixel-Burn Redaction Tool</label>
+          <div class="mini-actions">
+            <button type="button" class="btn-link" id="undoBtn">Undo</button>
+            <button type="button" class="btn-link" id="clearMarksBtn">Clear</button>
+          </div>
+        </div>
+        <div class="tool-grid" id="toolGroup">
+          <button type="button" class="seg active" data-tool="mosaic">Mosaic</button>
+          <button type="button" class="seg" data-tool="blackout">Blackout</button>
+          <button type="button" class="seg" data-tool="blur">Blur</button>
+          <button type="button" class="seg" data-tool="highlight">Box</button>
+        </div>
+        <div class="slider-row">
+          <span id="lblStrength">Strength</span>
+          <input type="range" id="toolStrength" min="8" max="36" value="16" />
+          <span class="val-chip" id="strengthVal">16px</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="enableWm" checked />
+          <span id="lblEnableWm">3. Anti-Misuse Watermark</span>
+        </label>
+        <div class="wm-presets" id="wmPresets"></div>
+        <input type="text" id="wmText" maxlength="80" />
+        <div class="wm-grid">
+          <div class="field-mini">
+            <span id="lblOpacity">Opacity</span>
+            <input type="range" id="wmOpacity" min="10" max="75" value="28" />
+          </div>
+          <div class="field-mini">
+            <span id="lblSize">Size</span>
+            <input type="range" id="wmSize" min="14" max="54" value="26" />
+          </div>
+          <div class="field-mini">
+            <span id="lblAngle">Angle</span>
+            <input type="range" id="wmAngle" min="-45" max="45" value="-24" />
+          </div>
+          <div class="field-mini">
+            <span id="lblColor">Color</span>
+            <input type="color" id="wmColor" value="#ef4444" />
+          </div>
+        </div>
+        <label class="checkbox-label small">
+          <input type="checkbox" id="wmDateStamp" />
+          <span id="lblDateStamp">Append today's date (YYYY-MM-DD)</span>
+        </label>
+      </div>
+
+      <div class="control-group pro-box">
+        <label id="lblProExtras">4. Pro Extras <span class="pro-pill">PRO</span></label>
+        <label class="checkbox-label small">
+          <input type="checkbox" id="wmTiled" />
+          <span id="lblTiled">Dense anti-AI tiled grid watermark</span>
+          <span class="lock-icon" id="lockTiled">🔒</span>
+        </label>
+        <label class="checkbox-label small">
+          <input type="checkbox" id="frameMode" />
+          <span id="lblFrame">Clean screenshot frame for sharing</span>
+          <span class="lock-icon" id="lockFrame">🔒</span>
+        </label>
+      </div>
+
+      <!-- Batch Queue -->
+      <div class="control-group hidden" id="batchSection">
+        <div class="label-row">
+          <label id="lblBatch">Batch Queue (<span id="batchCount">0</span>)</label>
+          <button type="button" class="btn-link" id="batchDownloadBtn">Export All 🔒</button>
+        </div>
+        <div class="batch-list" id="batchList"></div>
+      </div>
+    </aside>
+
+    <!-- Right Interactive Canvas -->
+    <section class="panel preview-pane">
+      <div class="preview-header">
+        <div>
+          <span class="preview-label" id="lblCanvasHint">Drag on the image to permanently redact sensitive areas</span>
+          <span class="preview-sub" id="dimsLabel">—</span>
+        </div>
+        <span class="status-toast" id="statusToast"></span>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <canvas id="editorCanvas"></canvas>
+      </div>
+
+      <div class="export-bar">
+        <button class="btn-primary" id="downloadPngBtn">Download Clean PNG</button>
+        <button class="btn-secondary" id="downloadJpgBtn">Download JPG</button>
+        <button class="btn-secondary" id="copyPngBtn">Copy Image</button>
+        <span class="zero-wm-note" id="zeroWmNote">No branding watermark added — your files stay 100% clean.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pro Modal -->
+  <div class="modal-backdrop hidden" id="licenseModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Unlock SafeMask Pro ($9 Lifetime)</h3>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <p class="modal-desc" id="modalDesc">
+        One-time $9 payment. Zero subscriptions. Everything runs 100% offline in your browser — even in Airplane Mode.
+      </p>
+      <ul class="pro-perks" id="modalPerks">
+        <li>✓ Dense repeating anti-AI tiled watermark grid (prevents cropping/removal)</li>
+        <li>✓ Batch queue: watermark &amp; strip EXIF/GPS from multiple images in 1 click</li>
+        <li>✓ Clean gradient screenshot frame export for X, blogs &amp; bug reports</li>
+        <li>✓ Lifetime access to all future offline privacy tools &amp; updates</li>
+      </ul>
+      <div class="control-group">
+        <label for="licenseKeyInput" id="lblLicenseKey">Gumroad License Key</label>
+        <input id="licenseKeyInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="verifyKeyBtn">Activate Pro</button>
+        <a class="btn-secondary" id="modalBuyLink" href="https://wshuai4.gumroad.com/l/safemask-pro" target="_blank" rel="noopener">Get License Key ($9)</a>
+      </div>
+      <p class="modal-msg" id="licenseMsg"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span id="footerText">100% offline, zero external scripts, zero uploads — turn off Wi-Fi to verify. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a></span>
+  </footer>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
