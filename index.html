@@ -16,7 +16,81 @@
   <meta name="twitter:title" content="SafeMask Studio — 100% Offline ID Watermark &amp; EXIF/GPS Scrubber" />
   <meta name="twitter:description" content="0 KB uploaded. Turn off Wi-Fi to verify. Free, no signup, zero branding watermark." />
   <meta name="twitter:image" content="https://cwshuai.github.io/safemask-studio/cover.jpg" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SafeMask Studio",
+        "url": "https://cwshuai.github.io/safemask-studio/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web Browser",
+        "description": "100% offline browser privacy tool to permanently pixelate or blackout sensitive info, add anti-misuse ID watermarks in 4 languages, and inspect or strip hidden JPEG EXIF and GPS metadata with 0 KB uploaded.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "name": "Free Forever (Zero Branding Watermark)"
+          },
+          {
+            "@type": "Offer",
+            "price": "9",
+            "priceCurrency": "USD",
+            "name": "Pro Lifetime License",
+            "url": "https://wshuai4.gumroad.com/l/safemask-pro"
+          }
+        ],
+        "featureList": [
+          "100% client-side offline processing (works in Airplane Mode)",
+          "Binary JPEG EXIF, camera, timestamp, and GPS metadata inspector and scrubber",
+          "Irreversible pixel-burn mosaic, solid blackout, and blur redaction",
+          "Anti-misuse ID card watermarks in English, Chinese, Japanese, and Spanish",
+          "Zero branding watermark on free exports"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does SafeMask Studio upload my ID or photos to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. SafeMask Studio runs 100% locally in your browser using HTML5 Canvas and binary ArrayBuffer parsing. 0 KB leaves your device—you can turn off Wi-Fi or check DevTools Network tab to verify."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove hidden EXIF and GPS location metadata offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop any JPEG photo into SafeMask Studio to automatically inspect embedded camera, timestamp, and GPS tags. Clicking Download Clean PNG or JPG re-renders the image and strips 100% of EXIF/XMP metadata locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is pixel-burn redaction safer than drawing a box in a PDF or image editor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simple overlay boxes can sometimes be removed or reveal underlying text. SafeMask Studio permanently overwrites the actual pixels with mosaic, blackout, or blur before flattening to a clean PNG/JPG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Supports Chinese ID watermarks (身份证防盗用水印离线打码)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Switch the language selector to 中文, 日本語, ES, or EN for built-in anti-misuse ID watermark presets, optional today's date stamp, and custom angle/opacity—completely free with zero branding watermark."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -191,6 +265,43 @@
       <p class="modal-msg" id="licenseMsg"></p>
     </div>
   </div>
+
+  <section class="seo-guide" aria-label="About SafeMask Studio and FAQ">
+    <h2>Why SafeMask Studio?</h2>
+    <div class="seo-grid">
+      <div class="seo-card">
+        <h3>0 KB Uploaded — Verify Offline</h3>
+        <p>Turn off Wi-Fi or open DevTools → Network. Every redaction, watermark, and EXIF strip runs strictly inside your browser with zero backend servers.</p>
+      </div>
+      <div class="seo-card">
+        <h3>Irreversible Pixel-Burn Redaction</h3>
+        <p>Unlike removable overlay boxes in fake PDF editors, mosaic, blackout, and blur are permanently burned onto a flattened clean image export.</p>
+      </div>
+      <div class="seo-card">
+        <h3>4-Language ID Watermarks &amp; EXIF Scrubber</h3>
+        <p>Built-in anti-misuse presets in EN, 中文, 日本語, and ES with date stamps and instant JPEG GPS/camera metadata removal—free with zero branding watermark.</p>
+      </div>
+    </div>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Does SafeMask Studio upload my ID card or photos to the cloud?</summary>
+        <p>No. Processing is 100% client-side in your browser (works in Airplane Mode). Zero bytes leave your device.</p>
+      </details>
+      <details>
+        <summary>How does offline JPEG EXIF &amp; GPS metadata removal work?</summary>
+        <p>Loading a JPEG parses its binary APP1/EXIF segment locally to flag hidden GPS coordinates, camera model, and timestamps. Exporting re-encodes a clean PNG or JPG stripped of 100% of EXIF/XMP metadata.</p>
+      </details>
+      <details>
+        <summary>Can I add anti-misuse Chinese ID watermarks offline (身份证防盗用水印离线打码)?</summary>
+        <p>Yes. Switch the top-right language dropdown to 中文 (or EN / 日本語 / ES) to apply custom diagonal purpose watermarks with optional YYYY-MM-DD date stamps, completely free with no tool watermark added.</p>
+      </details>
+      <details>
+        <summary>What does the optional $9 Pro lifetime key unlock?</summary>
+        <p>A one-time $9 payment adds a dense anti-AI repeating tiled watermark grid, multi-file batch processing &amp; EXIF scrubbing, and clean gradient screenshot frames for bug reports or social posts.</p>
+      </details>
+    </div>
+  </section>
 
   <footer class="footer">
     <span id="footerText">100% offline, zero external scripts, zero uploads — turn off Wi-Fi to verify. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a></span>
