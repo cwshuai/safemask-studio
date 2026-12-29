@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remove EXIF &amp; GPS Metadata Offline — Zero-Upload ID Watermark &amp; Redactor</title>
+  <meta name="description" content="Strip hidden JPEG EXIF, camera, and GPS coordinates offline with 0 KB uploaded. Add anti-misuse ID watermarks (EN/中文/日本語/ES) and permanently pixel-burn sensitive info." />
+  <link rel="canonical" href="https://cwshuai.github.io/safemask-studio/offline-exif-remover.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Remove EXIF &amp; GPS Metadata Offline (0 KB Uploaded)" />
+  <meta property="og:description" content="Turn off Wi-Fi to verify. Inspect and scrub hidden JPEG GPS/camera metadata, permanently burn mosaic/blackout redactions, and add ID anti-misuse watermarks locally." />
+  <meta property="og:url" content="https://cwshuai.github.io/safemask-studio/offline-exif-remover.html" />
+  <meta property="og:image" content="https://cwshuai.github.io/safemask-studio/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@orangemsk" />
+  <meta name="twitter:title" content="Remove EXIF &amp; GPS Offline — SafeMask Studio" />
+  <meta name="twitter:description" content="Works in Airplane Mode. Free forever, zero signup, zero branding watermark." />
+  <meta name="twitter:image" content="https://cwshuai.github.io/safemask-studio/cover.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Remove EXIF & GPS Metadata Offline — SafeMask Studio",
+        "url": "https://cwshuai.github.io/safemask-studio/offline-exif-remover.html",
+        "description": "Step-by-step guide to inspecting and stripping hidden JPEG EXIF/GPS metadata, preventing fake PDF black-box redactions, and adding offline anti-misuse ID watermarks."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I prove an online EXIF remover doesn't upload my photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open SafeMask Studio, disconnect Wi-Fi (or open browser DevTools → Network tab), then drop your photo. Every binary APP1/EXIF inspection, redaction, and clean PNG/JPG export runs strictly inside your browser with 0 KB uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are black-box overlays unsafe for redacting IDs and screenshots?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drawing a floating rectangle in a PDF or preview editor can leave underlying text or pixels intact and recoverable. SafeMask Studio permanently burns mosaic, solid blackout, or blur directly into the flattened exported pixels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add Chinese ID anti-misuse watermarks offline (身份证照片防盗用水印离线打码)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open SafeMask Studio, switch language to 中文, pick a built-in preset like 仅供租房办理使用 or custom text, toggle today's date stamp, and export a clean PNG/JPG with zero branding watermark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What extra features does SafeMask Pro ($9 lifetime) include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A one-time $9 license unlocks dense repeating anti-AI tiled watermark grids, batch EXIF scrubbing & watermarking for multiple images, and clean sharing frames—zero subscriptions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #0b1120; --surface: #131c31; --surface2: #1c2742; --border: #283554; --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --accent2: #059669; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: rgba(19,28,49,0.92); border-bottom: 1px solid var(--border); position: sticky; top: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
+    .logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #10b981, #06b6d4); display: grid; place-items: center; color: #052e16; font-weight: 900; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn-primary, .btn-pro, .btn-ghost { text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 11px 18px; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent2); color: #fff; }
+    .btn-pro { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--surface2); }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 36px; }
+    .pill { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; color: #6ee7b7; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 800; margin-bottom: 14px; }
+    .lead { font-size: 16px; color: #cbd5e1; max-width: 720px; }
+    h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface2); color: #e2e8f0; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .good { color: #34d399; font-weight: 700; }
+    .warn { color: #fbbf24; }
+    .bad { color: #f87171; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h3 { font-size: 15px; color: #6ee7b7; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 600; font-size: 14px; cursor: pointer; }
+    details p { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+    footer { text-align: center; padding: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+    footer a { color: #60a5fa; text-decoration: none; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } table { font-size: 12px; } th, td { padding: 10px 8px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://cwshuai.github.io/safemask-studio/">
+      <span class="logo">M</span>
+      <span>SafeMask Studio</span>
+    </a>
+    <a class="btn-primary" href="https://cwshuai.github.io/safemask-studio/">Open Free Tool →</a>
+  </header>
+
+  <main>
+    <section>
+      <span class="pill">0 KB UPLOADED · WORKS IN AIRPLANE MODE</span>
+      <h1>Remove EXIF &amp; GPS metadata offline — before you share any photo or ID</h1>
+      <p class="lead">Phone photos silently embed GPS coordinates, camera serials, and timestamps. Worse, uploading passports or IDs to "free online EXIF cleaners" hands your sensitive files to unknown cloud servers. SafeMask Studio inspects metadata, permanently burns redactions, and adds anti-misuse watermarks 100% locally in your browser.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://cwshuai.github.io/safemask-studio/">Launch SafeMask Free</a>
+        <a class="btn-pro" href="https://wshuai4.gumroad.com/l/safemask-pro" target="_blank" rel="noopener">Unlock Pro — $9 Lifetime</a>
+        <a class="btn-ghost" href="https://cwshuai.github.io/">All Offline Tools</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Verify Zero Uploads Yourself in 3 Steps</h2>
+      <div class="steps">
+        <div class="card">
+          <h3>1. Turn Off Wi-Fi</h3>
+          <p>Open SafeMask Studio once, then switch on Airplane Mode or open DevTools → Network tab to prove 0 bytes leave your machine.</p>
+        </div>
+        <div class="card">
+          <h3>2. Inspect &amp; Redact</h3>
+          <p>Drop any JPEG, PNG, or WebP. SafeMask parses binary APP1/EXIF headers locally and lets you permanently burn mosaic, blackout, or blur pixels.</p>
+        </div>
+        <div class="card">
+          <h3>3. Export Clean File</h3>
+          <p>Download a flattened PNG/JPG stripped of 100% of EXIF/XMP/GPS tags — zero signup and zero branding watermark on the free tier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Pixel-Burn Offline Redaction Beats Cloud &amp; Overlay Tools</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Privacy Check</th>
+            <th>SafeMask Studio</th>
+            <th>Fake PDF Black-Box Overlay</th>
+            <th>Cloud EXIF / Watermark Sites</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Files Sent to Server</strong></td>
+            <td class="good">0 KB (local browser only)</td>
+            <td class="good">Often local</td>
+            <td class="bad">100% uploaded to third party</td>
+          </tr>
+          <tr>
+            <td><strong>Hidden Text / Pixel Recovery</strong></td>
+            <td class="good">Irreversible pixel-burn</td>
+            <td class="bad">Box removable / text selectable</td>
+            <td class="warn">Depends on server export</td>
+          </tr>
+          <tr>
+            <td><strong>EXIF &amp; GPS Removal</strong></td>
+            <td class="good">Binary inspect + 100% stripped</td>
+            <td class="bad">Usually untouched</td>
+            <td class="warn">Unverified retention</td>
+          </tr>
+          <tr>
+            <td><strong>4-Language ID Watermarks</strong></td>
+            <td class="good">EN / 中文 / 日本語 / ES + date stamp</td>
+            <td class="warn">Manual typing</td>
+            <td class="warn">Often adds site watermark</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How can I verify that SafeMask Studio never uploads my photos?</summary>
+        <p>Load the page, turn off Wi-Fi or inspect the Network panel in browser DevTools, then drop your image. Zero network requests are sent while inspecting EXIF tags, applying watermarks, or exporting clean files.</p>
+      </details>
+      <details>
+        <summary>支持身份证照片防盗用水印离线打码吗？</summary>
+        <p>支持。右上角切换「中文」，内置常用用途水印预设（支持叠加当天日期、角度、透明度调整），免费版导出零品牌水印，断网飞行模式下也可直接使用。</p>
+      </details>
+      <details>
+        <summary>What does SafeMask strip during export?</summary>
+        <p>Exporting re-renders the image onto a clean HTML5 canvas, removing 100% of embedded JPEG EXIF, GPS location coordinates, camera model, timestamps, and XMP metadata.</p>
+      </details>
+      <details>
+        <summary>When is the optional $9 Pro lifetime upgrade worth it?</summary>
+        <p>If you regularly share documents or screenshots, Pro unlocks a dense repeating anti-AI tiled watermark grid (harder to crop out), multi-file batch EXIF scrubbing &amp; export, and clean gradient frames for bug reports or social posts.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>SafeMask Studio · Part of <a href="https://cwshuai.github.io/">TinyTools Studio</a> · Built by <a href="https://x.com/orangemsk" target="_blank" rel="noopener">@orangemsk</a> · Also check <a href="https://cwshuai.github.io/quickinvoice-studio/">QuickInvoice Studio (Free Offline PDF Invoices)</a></span>
+  </footer>
+</body>
+</html>
