@@ -90,7 +90,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -203,6 +203,14 @@
           <span id="lblFrame">Clean screenshot frame for sharing</span>
           <span class="lock-icon" id="lockFrame">🔒</span>
         </label>
+        <div class="field-mini" style="margin-top:4px;">
+          <span id="lblResize">Output Max Width <span id="lockResize">🔒</span></span>
+          <select id="outMaxWidth">
+            <option value="0">Original (Free)</option>
+            <option value="1920">1920px HD (Pro)</option>
+            <option value="1280">1280px Web (Pro)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Batch Queue -->
@@ -225,6 +233,14 @@
         <span class="status-toast" id="statusToast"></span>
       </div>
 
+      <div class="pro-preview-bar hidden" id="proPreviewBar">
+        <span id="proPreviewText">Previewing Pro feature — unlock clean export + batch EXIF + QuickInvoice Pro for $9 once.</span>
+        <div class="pro-preview-actions">
+          <a class="btn-pro-sm" id="proPreviewBuy" href="https://wshuai4.gumroad.com/l/safemask-pro" target="_blank" rel="noopener">Unlock Pro — $9</a>
+          <button type="button" class="btn-link" id="resetFreePreviewBtn">Back to Free</button>
+        </div>
+      </div>
+
       <div class="canvas-stage" id="canvasStage">
         <canvas id="editorCanvas"></canvas>
       </div>
@@ -233,6 +249,7 @@
         <button class="btn-primary" id="downloadPngBtn">Download Clean PNG</button>
         <button class="btn-secondary" id="downloadJpgBtn">Download JPG</button>
         <button class="btn-secondary" id="copyPngBtn">Copy Image</button>
+        <button class="btn-secondary" id="exportPdfBtn">Export Flattened PDF</button>
         <span class="zero-wm-note" id="zeroWmNote">No branding watermark added — your files stay 100% clean.</span>
       </div>
     </section>
@@ -303,10 +320,12 @@
     </div>
   </section>
 
+  <div id="printOnlySheet" class="print-only"><img id="printOnlyImg" alt="Redacted clean document" /></div>
+
   <footer class="footer">
     <span id="footerText">100% offline, zero external scripts, zero uploads — turn off Wi-Fi to verify. · <a href="offline-exif-remover.html">Offline EXIF &amp; GPS Guide</a> · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a></span>
   </footer>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-// SafeMask Studio — 100% Offline ID Anti-Misuse Watermark, True Pixel-Burn Redactor & Binary EXIF/GPS Scrubber
-const GUMROAD_PRODUCT_ID = "VwQe7LOCESoxP35LSu0eTg==";
+// SafeMask Studio v1.1 — 100% Offline ID Watermark, Pixel-Burn Redactor, Flattened PDF Export, Live Pro Preview & Universal $9 Key
+const ACCEPTED_PRODUCT_IDS = ["VwQe7LOCESoxP35LSu0eTg==", "uQUS4_ev5MjzhP3QrKJ0WQ=="];
 const PRO_STORAGE_KEY = "sm_pro";
 const LANG_STORAGE_KEY = "sm_lang";
 
@@ -36,25 +36,30 @@ const I18N = {
     proExtras: '4. Pro Extras <span class="pro-pill">PRO</span>',
     tiled: "Dense anti-AI tiled grid watermark",
     frame: "Clean screenshot frame for sharing",
+    resize: "Output Max Width",
     batch: "Batch Queue",
     exportAll: "Export All",
     canvasHint: "Drag on the image to permanently redact sensitive areas",
     dlPng: "Download Clean PNG",
     dlJpg: "Download JPG",
     copyImg: "Copy Image",
+    exportPdf: "Export Flattened PDF",
     zeroWm: "No branding watermark added — your files stay 100% clean.",
-    modalTitle: "Unlock SafeMask Pro ($9 Lifetime)",
-    modalDesc: "One-time $9 payment. Zero subscriptions. Everything runs 100% offline in your browser — even in Airplane Mode.",
+    modalTitle: "Unlock All-Access Pro ($9 Lifetime)",
+    modalDesc: "One-time $9 payment (vs $240/yr cloud SaaS). Unlocks BOTH SafeMask Pro AND QuickInvoice Pro forever — even in Airplane Mode.",
     perks: [
-      "✓ Dense repeating anti-AI tiled watermark grid (prevents cropping/removal)",
-      "✓ Batch queue: watermark & strip EXIF/GPS from multiple images in 1 click",
+      "✓ Dense anti-AI tiled watermark grid (prevents cropping/removal)",
+      "✓ Batch queue: watermark, resize & strip EXIF/GPS from multiple images",
       "✓ Clean gradient screenshot frame export for X, blogs & bug reports",
-      "✓ Lifetime access to all future offline privacy tools & updates",
+      "✓ BONUS: Same key unlocks QuickInvoice Pro (4-lang PDF + CSV export)",
     ],
+    proPreviewText: "Previewing Pro feature — unlock clean export + batch EXIF + QuickInvoice Pro for $9 once.",
+    backToFree: "Back to Free",
+    previewExportGate: "You're previewing a Pro option (tiled watermark / frame / resize). Unlock for $9 once (also unlocks QuickInvoice Pro), or switch back to Free.",
     licenseKey: "Gumroad License Key",
     activate: "Activate Pro",
     getKey: "Get License Key ($9)",
-    footer: '100% offline, zero external scripts, zero uploads — turn off Wi-Fi to verify. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a>',
+    footer: '100% offline, zero external scripts, zero uploads — turn off Wi-Fi to verify. · <a href="offline-exif-remover.html">Offline EXIF &amp; GPS Guide</a> · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a>',
     wmPresets: [
       { label: "Rental Only", text: "FOR RENTAL APPLICATION ONLY" },
       { label: "Verification Only", text: "FOR VERIFICATION ONLY — DO NOT COPY" },
@@ -97,25 +102,30 @@ const I18N = {
     proExtras: '4. Pro 增强 <span class="pro-pill">PRO</span>',
     tiled: "防 AI 裁剪/擦除 · 满屏斜向平铺水印",
     frame: "纯净圆角渐变边框（适合发 X/技术分享）",
+    resize: "导出最大宽度",
     batch: "批量队列",
     exportAll: "全部导出",
     canvasHint: "在右侧图片上按住拖动，永久烧录打码敏感区域",
     dlPng: "导出无痕 PNG",
     dlJpg: "导出 JPG",
     copyImg: "复制图片",
+    exportPdf: "导出安全 PDF",
     zeroWm: "免费版不加任何工具品牌水印，保护你的证件与截图。",
-    modalTitle: "解锁 SafeMask Pro（$9 终身买断）",
-    modalDesc: "一次付费 $9，无月费订阅。完全离线运行，开启飞行模式也能放心处理身份证、护照与合同。",
+    modalTitle: "解锁全站通用 Pro（$9 终身买断）",
+    modalDesc: "一次付费 $9（对比云端 SaaS $240/年）。同一个激活码同时永久解锁 SafeMask Pro 与 QuickInvoice Pro，断网可用。",
     perks: [
       "✓ 满屏斜向高密度防盗用水印（防裁剪、防一键去水印）",
-      "✓ 批量队列：多张证件/照片一键统一加水印并抹除 EXIF/GPS",
+      "✓ 批量队列：多张证件/照片一键水印、缩放并抹除 EXIF/GPS",
       "✓ 干净圆角渐变外框，方便把打码后的代码/收入图发 X",
-      "✓ 终身免费享受后续离线隐私功能更新",
+      "✓ 附赠：同码解锁 QuickInvoice Pro（无限历史 + 报税 CSV + 4 模板）",
     ],
+    proPreviewText: "正在实时预览 Pro 效果 — $9 一次买断解锁导出 + 批量去 EXIF（同码解锁 QuickInvoice Pro）",
+    backToFree: "切回免费版",
+    previewExportGate: "当前使用了 Pro 选项预览（平铺水印 / 边框 / 缩放）。$9 一次买断解锁导出，也可切回免费版无痕导出。",
     licenseKey: "输入 Gumroad 授权密钥",
     activate: "立即激活 Pro",
     getKey: "获取授权密钥 ($9)",
-    footer: '100% 离线本地运行，零外部脚本、零上传——可关 Wi-Fi 自测。 · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">全部工具</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a>',
+    footer: '100% 离线本地运行，零外部脚本、零上传——可关 Wi-Fi 自测。 · <a href="offline-exif-remover.html">离线去 EXIF 指南</a> · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">全部工具</a> · <a href="https://cwshuai.github.io/quickinvoice-studio/" target="_blank" rel="noopener">QuickInvoice Studio</a>',
     wmPresets: [
       { label: "租房专用", text: "仅供租房实名验证使用，他用无效" },
       { label: "入职办理", text: "仅供入职办理使用，复印无效" },
@@ -158,25 +168,30 @@ const I18N = {
     proExtras: '4. Pro機能 <span class="pro-pill">PRO</span>',
     tiled: "切り抜き・AI除去対策の全面タイル透かし",
     frame: "SNS共有向けクリーンフレーム",
+    resize: "出力最大幅",
     batch: "一括処理",
     exportAll: "すべて保存",
     canvasHint: "画像上をドラッグして機密部分を完全に塗りつぶします",
     dlPng: "クリーンPNG保存",
     dlJpg: "JPG保存",
     copyImg: "画像コピー",
+    exportPdf: "安全PDF出力",
     zeroWm: "当ツールのロゴ透かしは一切入りません。",
-    modalTitle: "SafeMask Pro 解除（$9 買い切り）",
-    modalDesc: "一度きりの$9購入。機内モードでも動作する100%ローカル設計。",
+    modalTitle: "全ツール共通 Pro 解除（$9 買い切り）",
+    modalDesc: "一度きりの$9購入。同一キーで SafeMask Pro と QuickInvoice Pro の両方を永久解除。",
     perks: [
       "✓ 全面タイル透かしで切り抜き・悪用を防止",
-      "✓ 複数画像の一括透かし & EXIF/GPS削除",
+      "✓ 複数画像の一括透かし・リサイズ & EXIF/GPS削除",
       "✓ X・ブログ共有向けの洗練されたフレーム書き出し",
-      "✓ 今後のアップデートも追加料金なし",
+      "✓ 特典：QuickInvoice Pro（無制限保存＆CSV出力）も同時解除",
     ],
+    proPreviewText: "Pro機能をプレビュー中 — $9買い切りで解除（QuickInvoice Proも同時解除）",
+    backToFree: "無料版に戻す",
+    previewExportGate: "Proオプションをプレビュー中です。$9買い切りで解除、または無料設定に戻して出力できます。",
     licenseKey: "Gumroad ライセンスキー",
     activate: "Proを有効化",
     getKey: "キーを購入 ($9)",
-    footer: '100%オフライン・送信ゼロ。Wi-Fiを切っても動作します。 · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">ツール一覧</a>',
+    footer: '100%オフライン・送信ゼロ。Wi-Fiを切っても動作します。 · <a href="offline-exif-remover.html">EXIF削除ガイド</a> · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">ツール一覧</a>',
     wmPresets: [
       { label: "本人確認専用", text: "本人確認専用・他目的転用禁止" },
       { label: "賃貸手続き", text: "賃貸契約手続き専用・複製厳禁" },
@@ -218,25 +233,30 @@ const I18N = {
     proExtras: '4. Extras Pro <span class="pro-pill">PRO</span>',
     tiled: "Cuadrícula repetida anti-IA / recorte",
     frame: "Marco limpio para compartir capturas",
+    resize: "Ancho máximo",
     batch: "Cola por lotes",
     exportAll: "Exportar todo",
     canvasHint: "Arrastra sobre la imagen para ocultar datos permanentemente",
     dlPng: "Descargar PNG limpio",
     dlJpg: "Descargar JPG",
     copyImg: "Copiar imagen",
+    exportPdf: "Exportar PDF plano",
     zeroWm: "Sin marcas de agua propias — tus archivos salen limpios.",
-    modalTitle: "Desbloquea SafeMask Pro ($9 Único)",
-    modalDesc: "Pago único de $9. Funciona 100% offline incluso en modo avión.",
+    modalTitle: "Desbloquea Pro Todo-en-Uno ($9 Único)",
+    modalDesc: "Pago único de $9. La misma clave desbloquea SafeMask Pro y QuickInvoice Pro offline.",
     perks: [
       "✓ Marca de agua repetida en cuadrícula anti-recorte",
-      "✓ Procesamiento por lotes con borrado EXIF/GPS",
+      "✓ Procesamiento por lotes con redimensionado y borrado EXIF/GPS",
       "✓ Marco elegante para capturas técnicas en X y blogs",
-      "✓ Actualizaciones futuras incluidas de por vida",
+      "✓ EXTRA: Incluye QuickInvoice Pro (historial ilimitado + CSV)",
     ],
+    proPreviewText: "Vista previa Pro — desbloquea por $9 único (incluye QuickInvoice Pro).",
+    backToFree: "Volver a Gratis",
+    previewExportGate: "Estás previsualizando una opción Pro. Desbloquéala por $9 único o vuelve a Gratis.",
     licenseKey: "Clave de licencia Gumroad",
     activate: "Activar Pro",
     getKey: "Obtener clave ($9)",
-    footer: '100% offline y privado — apaga el Wi-Fi para comprobarlo. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">Todas las herramientas</a>',
+    footer: '100% offline y privado — apaga el Wi-Fi para comprobarlo. · <a href="offline-exif-remover.html">Guía EXIF offline</a> · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">Todas las herramientas</a>',
     wmPresets: [
       { label: "Solo verificación", text: "SOLO PARA VERIFICACIÓN DE IDENTIDAD" },
       { label: "Solo alquiler", text: "USO EXCLUSIVO PARA ALQUILER" },
@@ -334,7 +354,7 @@ if (typeof document !== "undefined") {
 
   const state = {
     lang: detectLang(),
-    isPro: localStorage.getItem(PRO_STORAGE_KEY) === "1",
+    isPro: localStorage.getItem(PRO_STORAGE_KEY) === "1" || localStorage.getItem("qi_pro") === "1",
     tool: "mosaic",
     sourceCanvas: document.createElement("canvas"),
     sourceName: "safemask-demo",
@@ -433,11 +453,17 @@ if (typeof document !== "undefined") {
     $("lblFrame").textContent = t("frame");
     $("lockTiled").classList.toggle("hidden", state.isPro);
     $("lockFrame").classList.toggle("hidden", state.isPro);
+    if ($("lockResize")) $("lockResize").classList.toggle("hidden", state.isPro);
+    if ($("lblResize")) $("lblResize").innerHTML = `${t("resize")} ${state.isPro ? "" : '<span id="lockResize">🔒</span>'}`;
     $("batchDownloadBtn").textContent = state.isPro ? t("exportAll") : `${t("exportAll")} 🔒`;
     $("lblCanvasHint").textContent = t("canvasHint");
     $("downloadPngBtn").textContent = t("dlPng");
     $("downloadJpgBtn").textContent = t("dlJpg");
     $("copyPngBtn").textContent = t("copyImg");
+    if ($("exportPdfBtn")) $("exportPdfBtn").textContent = t("exportPdf");
+    if ($("proPreviewText")) $("proPreviewText").textContent = t("proPreviewText");
+    if ($("proPreviewBuy")) $("proPreviewBuy").textContent = t("unlockPro");
+    if ($("resetFreePreviewBtn")) $("resetFreePreviewBtn").textContent = t("backToFree");
     $("zeroWmNote").textContent = t("zeroWm");
     $("modalTitle").textContent = t("modalTitle");
     $("modalDesc").textContent = t("modalDesc");
@@ -521,7 +547,7 @@ if (typeof document !== "undefined") {
     const fontSize = Math.round(((parseInt($("wmSize").value, 10) || 26) * Math.max(w, 800)) / 960);
     const angle = ((parseInt($("wmAngle").value, 10) || -24) * Math.PI) / 180;
     const color = $("wmColor").value || "#ef4444";
-    const tiled = state.isPro && $("wmTiled").checked;
+    const tiled = $("wmTiled").checked;
 
     ctx.save();
     ctx.globalAlpha = alpha;
@@ -550,7 +576,7 @@ if (typeof document !== "undefined") {
     ctx.restore();
   }
 
-  function buildCompositeCanvas(srcCanvas, marksList, includeFrame) {
+  function buildCompositeCanvas(srcCanvas, marksList, includeFrame, maxWidth) {
     const sw = srcCanvas.width, sh = srcCanvas.height;
     const inner = document.createElement("canvas");
     inner.width = sw; inner.height = sh;
@@ -559,44 +585,60 @@ if (typeof document !== "undefined") {
     marksList.forEach((m) => applyMarkToCtx(ictx, m, sw, sh));
     drawWatermarkOnCtx(ictx, sw, sh);
 
-    if (!includeFrame) return inner;
+    let out = inner;
+    if (includeFrame) {
+      const pad = Math.round(Math.min(sw, sh) * 0.08);
+      out = document.createElement("canvas");
+      out.width = sw + pad * 2;
+      out.height = sh + pad * 2;
+      const octx = out.getContext("2d");
+      const grad = octx.createLinearGradient(0, 0, out.width, out.height);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.5, "#1e3a5f");
+      grad.addColorStop(1, "#064e3b");
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, out.width, out.height);
 
-    const pad = Math.round(Math.min(sw, sh) * 0.08);
-    const out = document.createElement("canvas");
-    out.width = sw + pad * 2;
-    out.height = sh + pad * 2;
-    const octx = out.getContext("2d");
-    const grad = octx.createLinearGradient(0, 0, out.width, out.height);
-    grad.addColorStop(0, "#0f172a");
-    grad.addColorStop(0.5, "#1e3a5f");
-    grad.addColorStop(1, "#064e3b");
-    octx.fillStyle = grad;
-    octx.fillRect(0, 0, out.width, out.height);
+      octx.save();
+      octx.shadowColor = "rgba(0,0,0,0.45)";
+      octx.shadowBlur = Math.round(pad * 0.8);
+      octx.shadowOffsetY = Math.round(pad * 0.25);
+      octx.beginPath();
+      octx.roundRect(pad, pad, sw, sh, Math.round(pad * 0.28));
+      octx.fillStyle = "#000";
+      octx.fill();
+      octx.restore();
 
-    octx.save();
-    octx.shadowColor = "rgba(0,0,0,0.45)";
-    octx.shadowBlur = Math.round(pad * 0.8);
-    octx.shadowOffsetY = Math.round(pad * 0.25);
-    octx.beginPath();
-    octx.roundRect(pad, pad, sw, sh, Math.round(pad * 0.28));
-    octx.fillStyle = "#000";
-    octx.fill();
-    octx.restore();
+      octx.save();
+      octx.beginPath();
+      octx.roundRect(pad, pad, sw, sh, Math.round(pad * 0.28));
+      octx.clip();
+      octx.drawImage(inner, pad, pad);
+      octx.restore();
+    }
 
-    octx.save();
-    octx.beginPath();
-    octx.roundRect(pad, pad, sw, sh, Math.round(pad * 0.28));
-    octx.clip();
-    octx.drawImage(inner, pad, pad);
-    octx.restore();
+    const mw = parseInt(maxWidth || 0, 10);
+    if (mw > 0 && Math.max(out.width, out.height) > mw) {
+      const scale = mw / Math.max(out.width, out.height);
+      const scaled = document.createElement("canvas");
+      scaled.width = Math.round(out.width * scale);
+      scaled.height = Math.round(out.height * scale);
+      scaled.getContext("2d").drawImage(out, 0, 0, scaled.width, scaled.height);
+      return scaled;
+    }
     return out;
+  }
+
+  function usesProPreview() {
+    return !state.isPro && ($("wmTiled").checked || $("frameMode").checked || parseInt($("outMaxWidth")?.value || "0", 10) > 0);
   }
 
   function render() {
     const sw = state.sourceCanvas.width, sh = state.sourceCanvas.height;
     if (!sw || !sh) return;
-    const useFrame = state.isPro && $("frameMode").checked;
-    const comp = buildCompositeCanvas(state.sourceCanvas, state.marks, useFrame);
+    const useFrame = $("frameMode").checked;
+    const maxW = parseInt($("outMaxWidth")?.value || "0", 10);
+    const comp = buildCompositeCanvas(state.sourceCanvas, state.marks, useFrame, maxW);
     const canvas = $("editorCanvas");
     canvas.width = comp.width;
     canvas.height = comp.height;
@@ -618,6 +660,7 @@ if (typeof document !== "undefined") {
     }
 
     $("dimsLabel").textContent = `${comp.width} × ${comp.height} px`;
+    if ($("proPreviewBar")) $("proPreviewBar").classList.toggle("hidden", !usesProPreview());
   }
 
   function getCanvasCoords(e) {
@@ -626,11 +669,15 @@ if (typeof document !== "undefined") {
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     const sx = $("editorCanvas").width / rect.width;
     const sy = $("editorCanvas").height / rect.height;
-    const useFrame = state.isPro && $("frameMode").checked;
+    const useFrame = $("frameMode").checked;
+    const maxW = parseInt($("outMaxWidth")?.value || "0", 10);
+    const rawW = state.sourceCanvas.width + (useFrame ? Math.round(Math.min(state.sourceCanvas.width, state.sourceCanvas.height) * 0.08) * 2 : 0);
+    const rawH = state.sourceCanvas.height + (useFrame ? Math.round(Math.min(state.sourceCanvas.width, state.sourceCanvas.height) * 0.08) * 2 : 0);
+    const downScale = maxW > 0 && Math.max(rawW, rawH) > maxW ? maxW / Math.max(rawW, rawH) : 1;
     const pad = useFrame ? Math.round(Math.min(state.sourceCanvas.width, state.sourceCanvas.height) * 0.08) : 0;
     return {
-      x: (clientX - rect.left) * sx - pad,
-      y: (clientY - rect.top) * sy - pad,
+      x: ((clientX - rect.left) * sx) / downScale - pad,
+      y: ((clientY - rect.top) * sy) / downScale - pad,
     };
   }
 
@@ -833,9 +880,19 @@ if (typeof document !== "undefined") {
     showToast(t("toastPasted"));
   }
 
+  function gateProPreview() {
+    if (!usesProPreview()) return false;
+    openModal();
+    $("licenseMsg").style.color = "#fbbf24";
+    $("licenseMsg").textContent = t("previewExportGate");
+    return true;
+  }
+
   function exportSingle(format) {
-    const useFrame = state.isPro && $("frameMode").checked;
-    const out = buildCompositeCanvas(state.sourceCanvas, state.marks, useFrame);
+    if (gateProPreview()) return;
+    const useFrame = $("frameMode").checked;
+    const maxW = parseInt($("outMaxWidth")?.value || "0", 10);
+    const out = buildCompositeCanvas(state.sourceCanvas, state.marks, useFrame, maxW);
     const ext = format === "jpeg" ? "jpg" : "png";
     const mime = format === "jpeg" ? "image/jpeg" : "image/png";
     const a = document.createElement("a");
@@ -900,22 +957,26 @@ if (typeof document !== "undefined") {
     $(id).addEventListener("change", render);
   });
 
-  $("wmTiled").onchange = () => {
-    if (!state.isPro && $("wmTiled").checked) { $("wmTiled").checked = false; openModal(); return; }
-    render();
-  };
-  $("frameMode").onchange = () => {
-    if (!state.isPro && $("frameMode").checked) { $("frameMode").checked = false; openModal(); return; }
-    render();
-  };
+  $("wmTiled").onchange = render;
+  $("frameMode").onchange = render;
+  if ($("outMaxWidth")) $("outMaxWidth").onchange = render;
+  if ($("resetFreePreviewBtn")) {
+    $("resetFreePreviewBtn").onclick = () => {
+      $("wmTiled").checked = false;
+      $("frameMode").checked = false;
+      if ($("outMaxWidth")) $("outMaxWidth").value = "0";
+      render();
+    };
+  }
   $("batchDownloadBtn").onclick = () => {
     if (!state.isPro) { openModal(); return; }
     const useFrame = $("frameMode").checked;
+    const maxW = parseInt($("outMaxWidth")?.value || "0", 10);
     state.batch.forEach((it, idx) => {
       const tmp = document.createElement("canvas");
       tmp.width = it.img.width; tmp.height = it.img.height;
       tmp.getContext("2d").drawImage(it.img, 0, 0);
-      const out = buildCompositeCanvas(tmp, [], useFrame);
+      const out = buildCompositeCanvas(tmp, [], useFrame, maxW);
       setTimeout(() => {
         const a = document.createElement("a");
         a.download = `${it.name}-clean.png`;
@@ -937,11 +998,21 @@ if (typeof document !== "undefined") {
   $("downloadPngBtn").onclick = () => exportSingle("png");
   $("downloadJpgBtn").onclick = () => exportSingle("jpeg");
   $("copyPngBtn").onclick = () => {
+    if (gateProPreview()) return;
     $("editorCanvas").toBlob(async (blob) => {
       try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); showToast(t("toastCopied")); }
       catch { showToast(t("toastCopyFail")); }
     });
   };
+  if ($("exportPdfBtn")) {
+    $("exportPdfBtn").onclick = () => {
+      if (gateProPreview()) return;
+      const out = buildCompositeCanvas(state.sourceCanvas, state.marks, $("frameMode").checked, parseInt($("outMaxWidth")?.value || "0", 10));
+      const img = $("printOnlyImg");
+      img.onload = () => { window.print(); };
+      img.src = out.toDataURL("image/png");
+    };
+  }
 
   $("openLicenseBtn").onclick = openModal;
   $("closeModalBtn").onclick = closeModal;
@@ -951,17 +1022,22 @@ if (typeof document !== "undefined") {
     if (!key) { $("licenseMsg").style.color = "#f87171"; $("licenseMsg").textContent = "Please enter your Gumroad license key."; return; }
     $("licenseMsg").style.color = "#94a3b8"; $("licenseMsg").textContent = "Verifying...";
     try {
-      const res = await fetch("https://api.gumroad.com/v2/licenses/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ product_id: GUMROAD_PRODUCT_ID, license_key: key }),
-      });
-      const data = await res.json();
-      if (data.success && !data.purchase?.refunded && !data.purchase?.chargebacked) {
+      let valid = false;
+      for (const pid of ACCEPTED_PRODUCT_IDS) {
+        const res = await fetch("https://api.gumroad.com/v2/licenses/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ product_id: pid, license_key: key }),
+        });
+        const data = await res.json();
+        if (data.success && !data.purchase?.refunded && !data.purchase?.chargebacked) { valid = true; break; }
+      }
+      if (valid) {
         state.isPro = true;
         localStorage.setItem(PRO_STORAGE_KEY, "1");
+        localStorage.setItem("qi_pro", "1");
         $("licenseMsg").style.color = "#4ade80";
-        $("licenseMsg").textContent = "✓ Pro unlocked!";
+        $("licenseMsg").textContent = "✓ All-Access Pro unlocked! SafeMask + QuickInvoice active.";
         applyI18n();
         render();
         setTimeout(closeModal, 900);
